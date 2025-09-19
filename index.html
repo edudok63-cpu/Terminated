@@ -1,356 +1,1317 @@
-<!doctype html>
-
+<!DOCTYPE html>
 <html lang="pt-br">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Editor – Estilo “Terminated”</title>
-  <meta name="description" content="Editor de poster no estilo 'Terminated': 2 imagens com movimento dentro de cada lado, textos editáveis, download normal e com overlay por lado." />
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet">
-  <style>
-    :root{
-      /* Paleta pedida: preto / ciano / branco; verde p/ download */
-      --c-bg:#0b0f14; --c-panel:#0e1620; --c-border:#1e293b; --c-ink:#f8fafc;
-      --c-cyan:#00bcd4; --c-cyan-soft:#bfe7ea; --c-emerald:#22c55e; --c-rose:#e44b3a; --c-muted:#9aa4b2;
-      --radius:18px; --shadow:0 12px 30px rgba(0,0,0,.35);
-    }
-    *{box-sizing:border-box}
-    html,body{height:100%}
-    body{margin:0;background:radial-gradient(1200px 800px at 20% -10%, rgba(0,188,212,.12), transparent),
-                         radial-gradient(900px 700px at 100% 0%, rgba(0,188,212,.06), transparent),
-                         var(--c-bg);color:var(--c-ink);font:15px/1.45 system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell, Noto Sans, Arial}
-    .wrap{max-width:1200px;margin:0 auto;padding:22px;display:grid;grid-template-columns:1fr 1.4fr;gap:22px}
-    @media(max-width:980px){.wrap{grid-template-columns:1fr}}
-    .card{background:linear-gradient(180deg, rgba(255,255,255,.04), rgba(255,255,255,.02));border:1px solid var(--c-border);border-radius:var(--radius);padding:16px;box-shadow:var(--shadow);backdrop-filter:blur(4px)}
-    .title{display:flex;justify-content:space-between;align-items:center}
-    h1{font-family:'Archivo Black',system-ui;font-size:28px;margin:0}
-    h2{font:700 16px/1.2 system-ui;margin:0 0 10px;color:#e6edf6}
-    .muted{opacity:.75;font-size:12px}
-    .grid{display:grid;gap:10px}
-    .g2{grid-template-columns:1fr 1fr}
-    .row{display:flex;gap:10px;align-items:center}
-    label span{font-size:12px;opacity:.85}
-    input[type="text"],input[type="number"],input[type="file"],select{width:100%;padding:12px 14px;border-radius:14px;border:1px solid var(--c-border);background:#0a1119;color:#e6edf6;font-size:14px}/* Botões com inspiração de botões glossy do exemplo */
-.btn{position:relative;display:inline-flex;align-items:center;justify-content:center;height:44px;padding:0 16px;border:0;border-radius:24px;font-weight:900;cursor:pointer;letter-spacing:.3px;transition:transform .12s ease, filter .2s ease}
-.btn:active{transform:translateY(1px)}
-.btn::before{content:"";position:absolute;inset:0;border-radius:inherit;background:linear-gradient(180deg, rgba(255,255,255,.5), rgba(255,255,255,0) 45%),
-             radial-gradient(120% 120% at 50% -50%, rgba(255,255,255,.45), transparent 60%);
-             mix-blend:overlay;opacity:.7;pointer-events:none}
-.btn-cyan{background:linear-gradient(180deg, #29d7ef, #00b3c9);color:#05232a}
-.btn-green{background:linear-gradient(180deg,#5bf38d,#14c965);color:#052a1a}
-.btn-rose{background:linear-gradient(180deg,#ff8070,#e44b3a);color:#2b0a08}
-.btn-ghost{background:linear-gradient(180deg,#182231,#121a27);color:#dbe7f3;border:1px solid #223049}
-.btn:hover{filter:brightness(1.06)}
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <h1>Editor de Imagens</h1>
+<p class="assinatura">@toucabr</p>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #72949F;
+            --primary-light: #8faeb8;
+            --primary-dark: #5a7b86;
+            --primary-transparent: rgba(114, 148, 159, 0.2);
+            --accent: #4CA1AF;
+            --accent-light: #6ab9c6;
+            --text: #F5F5F5;
+            --text-muted: #B8C5C9;
+            --bg-dark: #1E2A32;
+            --bg-panel: rgba(33, 49, 59, 0.85);
+            --bg-panel-solid: rgba(33, 49, 59, 0.95);
+            --border: rgba(114, 148, 159, 0.3);
+            --radius: 16px;
+            --shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+            --transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+        }
+        
+        /* Animações de fundo */
+        @keyframes gradientBackground {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        html, body { height: 100%; overflow-x: hidden; }
+        
+        body {
+            color: var(--text);
+            font: 15px/1.45 system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell, Noto Sans, Arial;
+            background: linear-gradient(-45deg, var(--bg-dark), #25343e, #1E2A32, #2A3B46);
+            background-size: 400% 400%;
+            animation: gradientBackground 15s ease infinite;
+            min-height: 100vh;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+        
+        .app-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            height: calc(100vh - 40px);
+        }
+        
+        /* Header */
+        .app-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 10px;
+        }
+        
+        .app-title {
+            font-family: 'Archivo Black', system-ui;
+            font-size: 28px;
+            margin: 0;
+            background: linear-gradient(to right, var(--primary-light), var(--accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+        }
+        
+        /* Preview superior */
+        .preview-section {
+            width: 100%;
+            flex: 1;
+            border-radius: var(--radius);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            position: relative;
+        }
+        
+        .preview {
+            background: rgba(30, 42, 50, 0.7);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            overflow: hidden;
+            position: relative;
+            backdrop-filter: blur(10px);
+            height: 100%;
+            transition: var(--transition);
+        }
+        
+        canvas {
+            display: block;
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            transition: opacity 0.3s ease;
+        }
+        
+        .canvas-container {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            border-radius: var(--radius);
+        }
+        
+        /* Controles inferiores */
+        .controls-section {
+            display: flex;
+            gap: 20px;
+            width: 100%;
+            height: 220px;
+            overflow-x: auto;
+            overflow-y: hidden;
+            scroll-snap-type: x mandatory;
+            scrollbar-width: thin;
+            scrollbar-color: var(--primary) transparent;
+            padding: 10px 5px;
+            scroll-behavior: smooth;
+        }
+        
+        .controls-section::-webkit-scrollbar {
+            height: 6px;
+        }
+        
+        .controls-section::-webkit-scrollbar-track {
+            background: transparent;
+            border-radius: 3px;
+        }
+        
+        .controls-section::-webkit-scrollbar-thumb {
+            background: var(--primary);
+            border-radius: 3px;
+        }
+        
+        .widget {
+            flex: 0 0 320px;
+            background: var(--bg-panel);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 20px;
+            box-shadow: var(--shadow);
+            backdrop-filter: blur(10px);
+            transition: var(--transition);
+            scroll-snap-align: start;
+            height: 100%;
+            overflow-y: auto;
+        }
+        
+        .widget:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.4);
+            background: var(--bg-panel-solid);
+        }
+        
+        .widget-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid var(--border);
+        }
+        
+        h2 {
+            font: 700 16px/1.2 system-ui;
+            margin: 0;
+            color: var(--text);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        h2 i {
+            color: var(--primary);
+        }
+        
+        .muted {
+            opacity: 0.75;
+            font-size: 12px;
+            color: var(--text-muted);
+        }
+        
+        .grid {
+            display: grid;
+            gap: 12px;
+        }
+        
+        .g2 {
+            grid-template-columns: 1fr 1fr;
+        }
+        
+        .row {
+            display: flex;
+            gap: 12px;
+            align-items: center;
+        }
+        
+        label span {
+            font-size: 12px;
+            opacity: 0.85;
+            display: block;
+            margin-bottom: 5px;
+            color: var(--text-muted);
+        }
+        
+        input[type="text"],
+        input[type="number"],
+        input[type="file"],
+        select {
+            width: 100%;
+            padding: 12px 14px;
+            border-radius: 14px;
+            border: 1px solid var(--border);
+            background: rgba(40, 58, 69, 0.7);
+            color: var(--text);
+            font-size: 14px;
+            transition: var(--transition);
+        }
+        
+        input:focus, select:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 2px var(--primary-transparent);
+        }
+        
+        /* Botões com efeito de vidro e animação */
+        .btn {
+            position: relative;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            height: 44px;
+            padding: 0 20px;
+            border: 0;
+            border-radius: 24px;
+            font-weight: 700;
+            cursor: pointer;
+            letter-spacing: 0.3px;
+            transition: transform 0.2s ease, filter 0.2s ease, box-shadow 0.2s ease;
+            overflow: hidden;
+            gap: 8px;
+        }
+        
+        .btn:active {
+            transform: scale(0.95);
+        }
+        
+        .btn::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            border-radius: inherit;
+            background: linear-gradient(180deg, rgba(255, 255, 255, 0.5), rgba(255, 255, 255, 0) 45%),
+                        radial-gradient(120% 120% at 50% -50%, rgba(255, 255, 255, 0.45), transparent 60%);
+            mix-blend-mode: overlay;
+            opacity: 0.7;
+            pointer-events: none;
+        }
+        
+        .btn-primary {
+            background: linear-gradient(180deg, var(--primary-light), var(--primary));
+            color: #1a252b;
+        }
+        
+        .btn-accent {
+            background: linear-gradient(180deg, var(--accent-light), var(--accent));
+            color: #1a252b;
+        }
+        
+        .btn-ghost {
+            background: linear-gradient(180deg, #283943, #22313a);
+            color: var(--text);
+            border: 1px solid var(--border);
+        }
+        
+        .btn:hover {
+            filter: brightness(1.1);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+        }
+        
+        /* Botões de upload personalizados */
+        .file-input-container {
+            position: relative;
+            overflow: hidden;
+            border-radius: 14px;
+        }
+        
+        .file-input-container input[type="file"] {
+            position: absolute;
+            left: 0;
+            top: 0;
+            opacity: 0;
+            width: 100%;
+            height: 100%;
+            cursor: pointer;
+        }
+        
+        .file-input-button {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 12px 14px;
+            border-radius: 14px;
+            border: 1px solid var(--border);
+            background: rgba(40, 58, 69, 0.7);
+            color: var(--text);
+            font-size: 14px;
+            cursor: pointer;
+            transition: var(--transition);
+            text-align: center;
+            min-height: 44px;
+            gap: 8px;
+        }
+        
+        .file-input-button:hover {
+            background: rgba(50, 70, 83, 0.9);
+            border-color: var(--primary);
+        }
+        
+        .file-input-button:active {
+            transform: scale(0.98);
+        }
+        
+        /* Sliders personalizados */
+        input[type="range"] {
+            -webkit-appearance: none;
+            width: 100%;
+            height: 6px;
+            border-radius: 3px;
+            background: rgba(40, 58, 69, 0.7);
+            outline: none;
+        }
+        
+        input[type="range"]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background: var(--primary);
+            cursor: pointer;
+            box-shadow: 0 0 10px rgba(114, 148, 159, 0.5);
+            transition: var(--transition);
+        }
+        
+        input[type="range"]::-webkit-slider-thumb:hover {
+            transform: scale(1.2);
+            background: var(--primary-light);
+        }
+        
+        /* Switch personalizado */
+        .switch {
+            position: relative;
+            display: inline-block;
+            width: 50px;
+            height: 24px;
+        }
+        
+        .switch input {
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+        
+        .slider {
+            position: absolute;
+            cursor: pointer;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: #344952;
+            transition: .4s;
+            border-radius: 24px;
+        }
+        
+        .slider:before {
+            position: absolute;
+            content: "";
+            height: 18px;
+            width: 18px;
+            left: 3px;
+            bottom: 3px;
+            background-color: white;
+            transition: .4s;
+            border-radius: 50%;
+        }
+        
+        input:checked + .slider {
+            background-color: var(--primary);
+        }
+        
+        input:checked + .slider:before {
+            transform: translateX(26px);
+        }
+        
+        /* Animações */
+        .fade-in {
+            animation: fade 0.35s ease both;
+        }
+        
+        @keyframes fade {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: none; }
+        }
+        
+        /* Botões de download */
+        .download-buttons {
+            display: flex;
+            gap: 12px;
+            margin-top: 20px;
+            justify-content: center;
+        }
+        
+        /* Editor de texto em tempo real */
+        .text-editor {
+            position: absolute;
+            background: var(--bg-panel-solid);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 10px;
+            backdrop-filter: blur(10px);
+            z-index: 100;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.5);
+            display: none;
+        }
+        
+        .text-editor input {
+            width: 200px;
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid var(--border);
+            color: white;
+            padding: 8px;
+            border-radius: 4px;
+        }
+        
+        /* Badges / switches */
+        .seg {
+            display: inline-flex;
+            background: rgba(40, 58, 69, 0.7);
+            border: 1px solid var(--border);
+            border-radius: 999px;
+            overflow: hidden;
+        }
+        
+        .seg button {
+            height: 36px;
+            padding: 0 14px;
+            border: 0;
+            background: transparent;
+            color: var(--text-muted);
+            cursor: pointer;
+            font-weight: 600;
+            transition: var(--transition);
+        }
+        
+        .seg button.active {
+            background: linear-gradient(180deg, var(--primary-light), var(--primary));
+            color: #1a252b;
+        }
+        
+        /* Responsividade */
+        @media (max-width: 980px) {
+            .controls-section {
+                height: 260px;
+            }
+            
+            .widget {
+                flex: 0 0 300px;
+            }
+        }
+        
+        /* Mantém os widgets sempre na horizontal */
+.controls-section {
+    display: flex;
+    gap: 20px;
+    overflow-x: auto;
+    overflow-y: hidden;
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+}
 
-.preview{background:#060a0f;border:1px solid var(--c-border);border-radius:var(--radius);overflow:hidden;position:relative}
-canvas{display:block;width:100%;height:auto}
-.small{font-size:12px;opacity:.8}
+/* Texto @toucabr animado */
+.assinatura {
+    color: white;
+    font-size: 14px;
+    margin-top: -10px;
+    animation: rubberBand 3s infinite;
+}
 
-/* Badges / switches */
-.seg{display:inline-flex;background:#0a1119;border:1px solid var(--c-border);border-radius:999px;overflow:hidden}
-.seg button{height:36px;padding:0 14px;border:0;background:transparent;color:#cbd5e1;cursor:pointer;font-weight:800}
-.seg button.active{background:linear-gradient(180deg,#29d7ef,#00b3c9);color:#062026}
-
-/* Draggable tips */
-.tip{position:absolute;inset:auto 12px 12px auto;background:#0a1119cc;border:1px solid var(--c-border);padding:6px 10px;border-radius:12px;font-size:12px}
-
-/* Animations */
-.fade-in{animation:fade .35s ease both}
-@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
-
-  </style>
+@keyframes rubberBand {
+    0%, 100% { transform: scale(1); }
+    30% { transform: scale(1.25, 0.75); }
+    40% { transform: scale(0.75, 1.25); }
+    50% { transform: scale(1.15, 0.85); }
+    65% { transform: scale(.95, 1.05); }
+    75% { transform: scale(1.05, .95); }
+}
+            
+            .widget {
+                flex: 0 0 auto;
+            }
+            
+            .download-buttons {
+                flex-direction: column;
+            }
+        }
+        
+        /* Indicador de widget ativo */
+        .widget-indicator {
+            display: flex;
+            justify-content: center;
+            gap: 8px;
+            margin-top: 10px;
+        }
+        
+        .indicator {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.3);
+            transition: var(--transition);
+            cursor: pointer;
+        }
+        
+        .indicator.active {
+            background: var(--primary);
+            transform: scale(1.2);
+        }
+        
+        /* Navegação entre widgets */
+        .widget-nav {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 10px;
+        }
+        
+        .nav-btn {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--bg-panel);
+            border: 1px solid var(--border);
+            color: var(--text);
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        
+        .nav-btn:hover {
+            background: var(--primary);
+            color: #1a252b;
+        }
+        
+        /* Efeito de loading para evitar piscadas */
+        .loading {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 10;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s ease;
+            backdrop-filter: blur(5px);
+            border-radius: var(--radius);
+        }
+        
+        .loading.active {
+            opacity: 1;
+            pointer-events: all;
+        }
+        
+        .spinner {
+            width: 40px;
+            height: 40px;
+            border: 4px solid rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            border-top: 4px solid var(--primary);
+            animation: spin 1s linear infinite;
+        }
+        
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        /* Melhorias de acessibilidade */
+        *:focus {
+            outline: 2px solid var(--primary);
+            outline-offset: 2px;
+        }
+    </style>
 </head>
 <body>
-  <div class="wrap">
-    <section class="card fade-in">
-      <div class="title"><h1>Editor – Estilo “Terminated”</h1><div class="muted">single‑file • arraste p/ ajustar</div></div><div class="card" style="margin-top:12px">
-    <h2>Uploads</h2>
-    <div class="grid g2">
-      <label>
-        <span>Imagem esquerda</span>
-        <input id="leftFile" type="file" accept="image/*" />
-      </label>
-      <label>
-        <span>Imagem direita</span>
-        <input id="rightFile" type="file" accept="image/*" />
-      </label>
+    <div class="app-container">
+        <!-- Cabeçalho -->
+        <div class="app-header">
+            <h1 class="app-title">Editor de Imagens</h1>
+            <div class="muted">Deslize horizontalmente para navegar</div>
+        </div>
+
+        <!-- Seção de preview (parte superior) -->
+        <section class="preview-section fade-in">
+            <div class="preview">
+                <div class="canvas-container">
+                    <div class="loading" id="loading">
+                        <div class="spinner"></div>
+                    </div>
+                    <canvas id="cvs" width="1920" height="1080"></canvas>
+                    <div class="text-editor" id="textEditor">
+                        <input type="text" id="textInput" />
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Controles inferiores com widgets -->
+        <section class="controls-section" id="controlsSection">
+            <!-- Widget de Upload -->
+            <div class="widget fade-in">
+                <div class="widget-header">
+                    <h2><i class="fas fa-cloud-upload-alt"></i> Upload de Imagens</h2>
+                </div>
+                <div class="grid g2">
+                    <div class="file-input-container">
+                        <input id="leftFile" type="file" accept="image/*" />
+                        <div class="file-input-button">
+                            <i class="fas fa-file-image"></i>
+                            <span>Imagem Esquerda</span>
+                        </div>
+                    </div>
+                    <div class="file-input-container">
+                        <input id="rightFile" type="file" accept="image/*" />
+                        <div class="file-input-button">
+                            <i class="fas fa-file-image"></i>
+                            <span>Imagem Direita</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="grid" style="margin-top:12px">
+                    <div class="file-input-container">
+                        <input id="overlayFile" type="file" accept="image/png,image/webp" />
+                        <div class="file-input-button">
+                            <i class="fas fa-stamp"></i>
+                            <span>Overlay "TERMINATED"</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="widget-header" style="margin-top:15px">
+                    <h2><i class="fas fa-palette"></i> Efeitos de Imagem</h2>
+                </div>
+                <div class="grid g2">
+                    <div class="row">
+                        <span>Esquerda em cores</span>
+                        <label class="switch">
+                            <input type="checkbox" id="leftColor" checked>
+                            <span class="slider"></span>
+                        </label>
+                    </div>
+                    <div class="row">
+                        <span>Direita em cores</span>
+                        <label class="switch">
+                            <input type="checkbox" id="rightColor" checked>
+                            <span class="slider"></span>
+                        </label>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Widget de Posicionamento -->
+            <div class="widget fade-in">
+                <div class="widget-header">
+                    <h2><i class="fas fa-arrows-alt"></i> Posicionamento</h2>
+                </div>
+                <div class="grid g2">
+                    <div class="grid">
+                        <label>
+                            <span>Zoom Esquerda</span>
+                            <input id="zoomLeft" type="range" min="50" max="200" value="100"/>
+                        </label>
+                    </div>
+                    <div class="grid">
+                        <label>
+                            <span>Zoom Direita</span>
+                            <input id="zoomRight" type="range" min="50" max="200" value="100"/>
+                        </label>
+                    </div>
+                </div>
+                
+                <div class="widget-header" style="margin-top:15px">
+                    <h2><i class="fas fa-layer-group"></i> Overlay "TERMINATED"</h2>
+                </div>
+                <div class="row" style="flex-wrap:wrap;gap:8px">
+                    <div class="seg" id="sideSeg">
+                        <button data-side="none" class="active">Sem overlay</button>
+                        <button data-side="left">Esquerda</button>
+                        <button data-side="right">Direita</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Widget de Texto -->
+            <div class="widget fade-in">
+                <div class="widget-header">
+                    <h2><i class="fas fa-font"></i> Edição de Texto</h2>
+                </div>
+                <div class="grid">
+                    <label>
+                        <span>Texto Superior Esquerdo</span>
+                        <input id="topLeftLabel" type="text" value="OPPONENT" />
+                    </label>
+                    <label>
+                        <span>Texto Superior Direito</span>
+                        <input id="topRightLabel" type="text" value="PROTOTYPE" />
+                    </label>
+                    <div class="row">
+                        <label style="flex:2">
+                            <span>Rótulo de Classificação</span>
+                            <input id="threatLabel" type="text" value="THREAT RATING:" />
+                        </label>
+                        <label style="flex:1">
+                            <span>Valor</span>
+                            <input id="threatValue" type="text" value="7.9" />
+                        </label>
+                    </div>
+                    <label>
+                        <span>Título Esquerdo</span>
+                        <input id="leftTitle" type="text" value="GAMMA JACK" />
+                    </label>
+                    <label>
+                        <span>Subtítulo Esquerdo</span>
+                        <input id="leftSub" type="text" value="POWERS: CONTROLLED RADIATION BURST" />
+                    </label>
+                    <label>
+                        <span>Título Direito</span>
+                        <input id="rightTitle" type="text" value="OMNIDROID v.X6" />
+                    </label>
+                    <label>
+                        <span>Subtítulo Direito</span>
+                        <input id="rightSub" type="text" value="FEATURES: QUADRA-PEDAL LOCOMOTION, OMNI ARTICULATED GRAPPLING-CLAWS" />
+                    </label>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Navegação entre widgets -->
+        <div class="widget-nav">
+            <button class="nav-btn" id="prevWidget">
+                <i class="fas fa-chevron-left"></i>
+            </button>
+            <div class="widget-indicator">
+                <div class="indicator active" data-index="0"></div>
+                <div class="indicator" data-index="1"></div>
+                <div class="indicator" data-index="2"></div>
+            </div>
+            <button class="nav-btn" id="nextWidget">
+                <i class="fas fa-chevron-right"></i>
+            </button>
+        </div>
+
+        <!-- Botões de download -->
+        <div class="download-buttons fade-in">
+            <button id="dlNormal" class="btn btn-primary">
+                <i class="fas fa-download"></i> Baixar Normal
+            </button>
+            <button id="dlTerminated" class="btn btn-accent">
+                <i class="fas fa-stamp"></i> Baixar com "TERMINATED"
+            </button>
+            <button id="refresh" class="btn btn-ghost">
+                <i class="fas fa-sync-alt"></i> Atualizar
+            </button>
+        </div>
     </div>
-    <label class="grid" style="margin-top:10px">
-      <span>Overlay personalizado “TERMINATED” (PNG com fundo transparente) – opcional</span>
-      <input id="overlayFile" type="file" accept="image/png,image/webp" />
-    </label>
-  </div>
 
-  <div class="card" style="margin-top:12px">
-    <h2>Textos (posições fixas)</h2>
-    <div class="grid g2">
-      <input id="topLeftLabel" type="text" value="OPPONENT" />
-      <input id="topRightLabel" type="text" value="PROTOTYPE" />
-    </div>
-    <div class="row" style="margin-top:10px">
-      <input id="threatLabel" type="text" value="THREAT RATING:" />
-      <input id="threatValue" type="text" style="width:100px" value="7.9" />
-    </div>
-    <div class="grid g2" style="margin-top:10px">
-      <input id="leftTitle" type="text" value="GAMMA JACK" />
-      <input id="rightTitle" type="text" value="OMNIDROID v.X6" />
-    </div>
-    <div class="grid g2" style="margin-top:10px">
-      <input id="leftSub" type="text" value="POWERS: CONTROLLED RADIATION BURST" />
-      <input id="rightSub" type="text" value="FEATURES: QUADRA-PEDAL LOCOMOTION, OMNI ARTICULATED GRAPPLING-CLAWS" />
-    </div>
-  </div>
+    <script>
+        const state = {
+            leftFile: null, 
+            rightFile: null, 
+            overlayFile: null,
+            texts: { 
+                topLeftLabel: 'OPPONENT', 
+                topRightLabel: 'PROTOTYPE', 
+                threatLabel: 'THREAT RATING:', 
+                threatValue: '7.9', 
+                leftTitle: 'GAMMA JACK', 
+                leftSub: 'POWERS: CONTROLLED RADIATION BURST', 
+                rightTitle: 'OMNIDROID v.X6', 
+                rightSub: 'FEATURES: QUADRA-PEDAL LOCOMOTION, OMNI ARTICULATED GRAPPLING-CLAWS' 
+            },
+            res: { w: 1920, h: 1080 },
+            left: { x: 0, y: 0, zoom: 1 }, 
+            right: { x: 0, y: 0, zoom: 1 },
+            overlaySide: 'none',
+            leftColor: true,
+            rightColor: true,
+            editingText: null
+        };
 
-  <div class="card" style="margin-top:12px">
-    <h2>Posicionamento das imagens</h2>
-    <div class="grid g2">
-      <div class="grid">
-        <div class="row" style="justify-content:space-between"><span class="muted">Esquerda</span><span class="muted">Arraste no preview</span></div>
-        <label><span>Zoom esquerda</span><input id="zoomLeft" type="range" min="50" max="200" value="100"/></label>
-      </div>
-      <div class="grid">
-        <div class="row" style="justify-content:space-between"><span class="muted">Direita</span><span class="muted">Arraste no preview</span></div>
-        <label><span>Zoom direita</span><input id="zoomRight" type="range" min="50" max="200" value="100"/></label>
-      </div>
-    </div>
-  </div>
+        const els = {
+            leftFile: document.getElementById('leftFile'),
+            rightFile: document.getElementById('rightFile'),
+            overlayFile: document.getElementById('overlayFile'),
+            leftColor: document.getElementById('leftColor'),
+            rightColor: document.getElementById('rightColor'),
+            topLeftLabel: document.getElementById('topLeftLabel'),
+            topRightLabel: document.getElementById('topRightLabel'),
+            threatLabel: document.getElementById('threatLabel'),
+            threatValue: document.getElementById('threatValue'),
+            leftTitle: document.getElementById('leftTitle'),
+            leftSub: document.getElementById('leftSub'),
+            rightTitle: document.getElementById('rightTitle'),
+            rightSub: document.getElementById('rightSub'),
+            refresh: document.getElementById('refresh'),
+            dlNormal: document.getElementById('dlNormal'),
+            dlTerminated: document.getElementById('dlTerminated'),
+            zoomLeft: document.getElementById('zoomLeft'),
+            zoomRight: document.getElementById('zoomRight'),
+            sideSeg: document.getElementById('sideSeg'),
+            canvas: document.getElementById('cvs'),
+            textEditor: document.getElementById('textEditor'),
+            textInput: document.getElementById('textInput'),
+            loading: document.getElementById('loading'),
+            controlsSection: document.getElementById('controlsSection'),
+            indicators: document.querySelectorAll('.indicator'),
+            prevWidget: document.getElementById('prevWidget'),
+            nextWidget: document.getElementById('nextWidget')
+        };
 
-  <div class="card" style="margin-top:12px">
-    <h2>Overlay “TERMINATED”</h2>
-    <div class="row" style="flex-wrap:wrap;gap:8px">
-      <div class="seg" id="sideSeg">
-        <button data-side="none" class="active">Sem overlay</button>
-        <button data-side="left">Esquerda</button>
-        <button data-side="right">Direita</button>
-      </div>
-      <button id="previewTerminated" class="btn btn-ghost">Pré-visualizar</button>
-    </div>
-  </div>
+        const C = {
+            black: '#0B0E11', 
+            top: '#6B8F9B', 
+            cyan: '#BFE7EA', 
+            bottom: '#7FA7AF', 
+            white: '#FFFFFF', 
+            red: '#E44B3A'
+        };
+        
+        const fontPrimary = "'Archivo Black', 'Impact', 'Montserrat', sans-serif";
+        const fontMono = "'IBM Plex Mono', 'Share Tech Mono', monospace";
+        
+        // Configuração inicial
+        let isDrawing = false;
+        let currentCanvas = null;
+        let offscreenCanvas = null;
+        let rafId = null;
+        let currentWidget = 0;
 
-  <div class="card" style="margin-top:12px">
-    <h2>Saída</h2>
-    <div class="row">
-      <label style="flex:1">
-        <span>Resolução Largura</span>
-        <input id="resW" type="number" min="800" value="1920" />
-      </label>
-      <label style="flex:1">
-        <span>Resolução Altura</span>
-        <input id="resH" type="number" min="450" value="1080" />
-      </label>
-      <button id="refresh" class="btn btn-cyan">Atualizar</button>
-    </div>
-    <div class="grid g2" style="margin-top:10px">
-      <button id="dlNormal" class="btn btn-green">Baixar Normal</button>
-      <button id="dlTerminated" class="btn btn-rose">Baixar com “TERMINATED”</button>
-    </div>
-  </div>
-  <p class="small" style="margin-top:8px">Arraste cada metade do preview para mover a imagem dentro do seu quadrado. O overlay “TERMINATED” aplica em apenas um lado (ou nenhum).
-  </p>
-</section>
-
-<section class="card fade-in">
-  <div class="preview" id="previewBox">
-    <canvas id="cvs" width="1920" height="1080"></canvas>
-    <div class="tip">Dica: arraste a imagem em cada lado • use o zoom</div>
-  </div>
-  <div class="small" style="margin-top:8px">Preview em tempo real.</div>
-</section>
-
-  </div>  <script>
-    const state = {
-      leftFile:null, rightFile:null, overlayFile:null,
-      texts:{ topLeftLabel:'OPPONENT', topRightLabel:'PROTOTYPE', threatLabel:'THREAT RATING:', threatValue:'7.9', leftTitle:'GAMMA JACK', leftSub:'POWERS: CONTROLLED RADIATION BURST', rightTitle:'OMNIDROID v.X6', rightSub:'FEATURES: QUADRA-PEDAL LOCOMOTION, OMNI ARTICULATED GRAPPLING-CLAWS' },
-      res:{w:1920,h:1080},
-      // posicionamento
-      left:{x:0,y:0,zoom:1}, right:{x:0,y:0,zoom:1},
-      overlaySide:'none' // 'left' | 'right' | 'none'
-    };
-
-    const els = {
-      leftFile:document.getElementById('leftFile'), rightFile:document.getElementById('rightFile'), overlayFile:document.getElementById('overlayFile'),
-      topLeftLabel:document.getElementById('topLeftLabel'), topRightLabel:document.getElementById('topRightLabel'), threatLabel:document.getElementById('threatLabel'), threatValue:document.getElementById('threatValue'), leftTitle:document.getElementById('leftTitle'), leftSub:document.getElementById('leftSub'), rightTitle:document.getElementById('rightTitle'), rightSub:document.getElementById('rightSub'),
-      resW:document.getElementById('resW'), resH:document.getElementById('resH'), refresh:document.getElementById('refresh'), dlNormal:document.getElementById('dlNormal'), dlTerminated:document.getElementById('dlTerminated'),
-      zoomLeft:document.getElementById('zoomLeft'), zoomRight:document.getElementById('zoomRight'),
-      sideSeg:document.getElementById('sideSeg'), previewTerminated:document.getElementById('previewTerminated'),
-      canvas:document.getElementById('cvs'), previewBox:document.getElementById('previewBox')
-    };
-
-    const C = {black:'#0B0E11', top:'#6B8F9B', cyan:'#BFE7EA', bottom:'#7FA7AF', white:'#FFFFFF', red:'#E44B3A'};
-    const fontPrimary = "'Archivo Black', 'Impact', 'Montserrat', sans-serif";
-    const fontMono = "'IBM Plex Mono', 'Share Tech Mono', monospace";
-
-    function fileToImage(file){
-      return new Promise((resolve)=>{
-        if(!file){resolve(null);return;}
-        const url = URL.createObjectURL(file);
-        const img = new Image();
-        img.onload = ()=>resolve({img,url});
-        img.onerror = ()=>resolve(null);
-        img.src = url;
-      });
-    }
-
-    function coverDrawClipped(ctx,img,area,offset){
-      // Zoom baseado no menor lado que cobre
-      const baseScale = Math.max(area.w / img.width, area.h / img.height);
-      const scale = baseScale * offset.zoom;
-      const dw = img.width * scale; const dh = img.height * scale;
-      // centro + deslocamento
-      const dx = area.x + (area.w - dw)/2 + offset.x;
-      const dy = area.y + (area.h - dh)/2 + offset.y;
-      ctx.save();
-      ctx.beginPath(); ctx.rect(area.x, area.y, area.w, area.h); ctx.clip();
-      ctx.drawImage(img, dx, dy, dw, dh);
-      ctx.restore();
-    }
-
-    async function draw(withTerminated=false){
-      const canvas = els.canvas; const ctx = canvas.getContext('2d');
-      canvas.width = state.res.w; canvas.height = state.res.h;
-      const W = canvas.width, H = canvas.height, mid = Math.floor(W/2);
-
-      const [L,R,T] = await Promise.all([
-        fileToImage(state.leftFile), fileToImage(state.rightFile), fileToImage(state.overlayFile)
-      ]);
-
-      // fundo
-      ctx.fillStyle = C.black; ctx.fillRect(0,0,W,H);
-
-      // top bars
-      const topBarH = Math.floor(H*0.11);
-      ctx.fillStyle = C.top; ctx.fillRect(0,0,mid,topBarH); ctx.fillRect(mid,0,mid,topBarH);
-
-      // labels topo
-      ctx.fillStyle = C.white; ctx.textBaseline='middle';
-      ctx.font = Math.floor(topBarH*0.45)+"px "+fontPrimary; ctx.textAlign='left';
-      ctx.fillText(state.texts.topLeftLabel, Math.floor(W*0.02), Math.floor(topBarH/2));
-      ctx.fillText(state.texts.topRightLabel, mid+Math.floor(W*0.02), Math.floor(topBarH/2));
-
-      ctx.font = Math.floor(topBarH*0.28)+"px "+fontMono;
-      const threatStr = state.texts.threatLabel+" "+state.texts.threatValue;
-      const tW = ctx.measureText(threatStr).width;
-      ctx.fillText(threatStr, mid - tW - Math.floor(W*0.02), Math.floor(topBarH/2));
-
-      // áreas
-      const leftArea = {x:0,y:topBarH,w:mid,h:H-topBarH};
-      const rightArea = {x:mid,y:topBarH,w:mid,h:H-topBarH};
-
-      // esquerda P&B
-      if(L){ ctx.filter='grayscale(100%) contrast(110%)'; coverDrawClipped(ctx,L.img,leftArea,state.left); ctx.filter='none'; }
-      else { ctx.fillStyle='#151a21'; ctx.fillRect(leftArea.x,leftArea.y,leftArea.w,leftArea.h); }
-
-      // direita fundo ciano
-      ctx.fillStyle=C.cyan; ctx.fillRect(rightArea.x,rightArea.y,rightArea.w,rightArea.h);
-      if(R){ ctx.globalAlpha=0.95; coverDrawClipped(ctx,R.img,rightArea,state.right); ctx.globalAlpha=1; }
-
-      // bottom bars
-      const infoH = Math.floor(H*0.14);
-      ctx.fillStyle=C.top; ctx.globalAlpha=.95; ctx.fillRect(0,H-infoH,mid,infoH); ctx.fillRect(mid,H-infoH,mid,infoH); ctx.globalAlpha=1;
-
-      // textos
-      ctx.fillStyle=C.white; ctx.textAlign='center'; ctx.textBaseline='alphabetic';
-      ctx.font = Math.floor(infoH*0.38)+"px "+fontPrimary; ctx.fillText(state.texts.leftTitle, mid*0.5, H-infoH*0.45);
-      ctx.font = Math.floor(infoH*0.18)+"px "+fontMono; ctx.fillText(state.texts.leftSub, mid*0.5, H-infoH*0.18);
-
-      ctx.font = Math.floor(infoH*0.38)+"px "+fontPrimary; ctx.fillText(state.texts.rightTitle, mid+mid*0.5, H-infoH*0.45);
-      ctx.font = Math.floor(infoH*0.18)+"px "+fontMono; ctx.fillText(state.texts.rightSub, mid+mid*0.5, H-infoH*0.18);
-
-      // overlay em apenas um lado
-      if(withTerminated && state.overlaySide !== 'none'){
-        const area = state.overlaySide==='left'? leftArea : rightArea;
-        if(T){
-          // centraliza dentro do lado
-          const avail = Math.min(area.w*0.9, area.h*0.9);
-          const Tw = avail; const Th = (Tw/T.img.width)*T.img.height;
-          const ox = area.x + (area.w - Tw)/2; const oy = area.y + (area.h - Th)/2;
-          ctx.save(); ctx.beginPath(); ctx.rect(area.x, area.y, area.w, area.h); ctx.clip();
-          ctx.drawImage(T.img, ox, oy, Tw, Th); ctx.restore();
-        } else {
-          const bandH = Math.floor(H*0.12);
-          ctx.save();
-          ctx.beginPath(); ctx.rect(area.x, area.y, area.w, area.h); ctx.clip();
-          ctx.translate(area.x + area.w/2, area.y + area.h/2); ctx.rotate(-12*Math.PI/180);
-          ctx.fillStyle=C.red; ctx.fillRect(-area.w, -bandH/2, area.w*2, bandH);
-          ctx.strokeStyle='rgba(0,0,0,.25)'; ctx.lineWidth=6; ctx.strokeRect(-area.w, -bandH/2, area.w*2, bandH);
-          ctx.fillStyle=C.white; ctx.font=Math.floor(bandH*0.6)+"px "+fontPrimary; ctx.textAlign='center'; ctx.textBaseline='middle'; ctx.fillText('TERMINATED',0,0);
-          ctx.restore();
+        function init() {
+            setupOffscreenCanvas();
+            setupEventListeners();
+            draw(false);
+            setupSmoothScrolling();
         }
-      }
-    }
 
-    function readInputs(){
-      state.texts.topLeftLabel = els.topLeftLabel.value;
-      state.texts.topRightLabel = els.topRightLabel.value;
-      state.texts.threatLabel = els.threatLabel.value;
-      state.texts.threatValue = els.threatValue.value;
-      state.texts.leftTitle = els.leftTitle.value;
-      state.texts.leftSub = els.leftSub.value;
-      state.texts.rightTitle = els.rightTitle.value;
-      state.texts.rightSub = els.rightSub.value;
-      state.res.w = parseInt(els.resW.value||'1920',10);
-      state.res.h = parseInt(els.resH.value||'1080',10);
-    }
+        function setupOffscreenCanvas() {
+            offscreenCanvas = document.createElement('canvas');
+            offscreenCanvas.width = els.canvas.width;
+            offscreenCanvas.height = els.canvas.height;
+        }
 
-    function download(withTerminated){
-      readInputs();
-      draw(withTerminated).then(()=>{
-        const a=document.createElement('a');
-        a.href = els.canvas.toDataURL('image/png');
-        a.download = withTerminated ? `poster_${state.overlaySide==='none'?'terminated':state.overlaySide}.png` : 'poster.png';
-        document.body.appendChild(a); a.click(); a.remove();
-      });
-    }
+        function fileToImage(file) {
+            return new Promise((resolve) => {
+                if (!file) {
+                    resolve(null);
+                    return;
+                }
+                const url = URL.createObjectURL(file);
+                const img = new Image();
+                img.onload = () => resolve({ img, url });
+                img.onerror = () => resolve(null);
+                img.src = url;
+            });
+        }
 
-    // Listeners – uploads
-    els.leftFile.addEventListener('change', e=>{ state.leftFile = e.target.files?.[0]||null; draw(false); });
-    els.rightFile.addEventListener('change', e=>{ state.rightFile = e.target.files?.[0]||null; draw(false); });
-    els.overlayFile.addEventListener('change', e=>{ state.overlayFile = e.target.files?.[0]||null; draw(true); });
+        function showLoading() {
+            els.loading.classList.add('active');
+        }
 
-    // Listeners – textos/resolução
-    [els.topLeftLabel,els.topRightLabel,els.threatLabel,els.threatValue,els.leftTitle,els.leftSub,els.rightTitle,els.rightSub,els.resW,els.resH].forEach(inp=>{
-      inp.addEventListener('input',()=>{ readInputs(); draw(false); });
-    });
+        function hideLoading() {
+            els.loading.classList.remove('active');
+        }
 
-    // Zoom sliders
-    els.zoomLeft.addEventListener('input', e=>{ state.left.zoom = parseInt(e.target.value,10)/100; draw(false); });
-    els.zoomRight.addEventListener('input', e=>{ state.right.zoom = parseInt(e.target.value,10)/100; draw(false); });
+        function drawOnOffscreenCanvas(withTerminated = false) {
+            return new Promise(async (resolve) => {
+                const ctx = offscreenCanvas.getContext('2d');
+                offscreenCanvas.width = state.res.w;
+                offscreenCanvas.height = state.res.h;
+                
+                const W = offscreenCanvas.width;
+                const H = offscreenCanvas.height;
+                const mid = Math.floor(W / 2);
 
-    // Side selector
-    [...els.sideSeg.querySelectorAll('button')].forEach(btn=>{
-      btn.addEventListener('click',()=>{
-        els.sideSeg.querySelectorAll('button').forEach(b=>b.classList.remove('active'));
-        btn.classList.add('active');
-        state.overlaySide = btn.dataset.side;
-        draw(state.overlaySide!=='none');
-      });
-    });
+                const [L, R, T] = await Promise.all([
+                    fileToImage(state.leftFile),
+                    fileToImage(state.rightFile),
+                    fileToImage(state.overlayFile)
+                ]);
 
-    els.previewTerminated.addEventListener('click', ()=> draw(state.overlaySide!=='none'));
+                // Fundo
+                ctx.fillStyle = C.black;
+                ctx.fillRect(0, 0, W, H);
 
-    els.refresh.addEventListener('click',()=>{ readInputs(); draw(false); });
-    els.dlNormal.addEventListener('click',()=> download(false));
-    els.dlTerminated.addEventListener('click',()=> download(true));
+                // Barras superiores
+                const topBarH = Math.floor(H * 0.11);
+                ctx.fillStyle = C.top;
+                ctx.fillRect(0, 0, mid, topBarH);
+                ctx.fillRect(mid, 0, mid, topBarH);
 
-    // Drag para posicionar – detecta qual lado clicou
-    (function enableDrag(){
-      const canvas = els.canvas; let dragging=false; let side='left'; let last={x:0,y:0};
-      function getSideFromEvent(evt){
-        const rect = canvas.getBoundingClientRect();
-        const x = (evt.touches?evt.touches[0].clientX:evt.clientX) - rect.left;
-        const y = (evt.touches?evt.touches[0].clientY:evt.clientY) - rect.top;
-        const half = rect.width/2; return {side: x<half? 'left':'right', x, y};
-      }
-      function onDown(evt){ dragging=true; const g=getSideFromEvent(evt); side=g.side; last.x=g.x; last.y=g.y; evt.preventDefault(); }
-      function onMove(evt){ if(!dragging) return; const rect = canvas.getBoundingClientRect(); const g=getSideFromEvent(evt); const dx=g.x-last.x; const dy=g.y-last.y; last=g; const scaleX = state.res.w/rect.width, scaleY = state.res.h/rect.height; const off = state[side]; off.x += dx*scaleX; off.y += dy*scaleY; draw(false); }
-      function onUp(){ dragging=false; }
-      canvas.addEventListener('mousedown', onDown); canvas.addEventListener('mousemove', onMove); window.addEventListener('mouseup', onUp);
-      canvas.addEventListener('touchstart', onDown, {passive:false}); canvas.addEventListener('touchmove', onMove, {passive:false}); window.addEventListener('touchend', onUp);
-    })();
+                // Labels do topo
+                ctx.fillStyle = C.white;
+                ctx.textBaseline = 'middle';
+                ctx.font = Math.floor(topBarH * 0.45) + "px " + fontPrimary;
+                ctx.textAlign = 'left';
+                ctx.fillText(state.texts.topLeftLabel, Math.floor(W * 0.02), Math.floor(topBarH / 2));
+                ctx.fillText(state.texts.topRightLabel, mid + Math.floor(W * 0.02), Math.floor(topBarH / 2));
 
-    // primeiro render
-    draw(false);
-  </script></body>
+                ctx.font = Math.floor(topBarH * 0.28) + "px " + fontMono;
+                const threatStr = state.texts.threatLabel + " " + state.texts.threatValue;
+                const tW = ctx.measureText(threatStr).width;
+                ctx.fillText(threatStr, mid - tW - Math.floor(W * 0.02), Math.floor(topBarH / 2));
+
+                // Áreas das imagens
+                const leftArea = { x: 0, y: topBarH, w: mid, h: H - topBarH };
+                const rightArea = { x: mid, y: topBarH, w: mid, h: H - topBarH };
+
+                // Imagem esquerda
+                if (L) {
+                    if (!state.leftColor) {
+                        ctx.filter = 'grayscale(100%) contrast(110%)';
+                    }
+                    coverDrawClipped(ctx, L.img, leftArea, state.left);
+                    ctx.filter = 'none';
+                } else {
+                    ctx.fillStyle = '#151a21';
+                    ctx.fillRect(leftArea.x, leftArea.y, leftArea.w, leftArea.h);
+                }
+
+                // Imagem direita
+                if (R) {
+                    if (!state.rightColor) {
+                        ctx.filter = 'grayscale(100%) contrast(110%)';
+                    } else {
+                        ctx.globalAlpha = 0.95;
+                    }
+                    coverDrawClipped(ctx, R.img, rightArea, state.right);
+                    ctx.filter = 'none';
+                    ctx.globalAlpha = 1;
+                } else {
+                    ctx.fillStyle = C.cyan;
+                    ctx.fillRect(rightArea.x, rightArea.y, rightArea.w, rightArea.h);
+                }
+
+                // Barras inferiores
+                const infoH = Math.floor(H * 0.14);
+                ctx.fillStyle = C.top;
+                ctx.globalAlpha = 0.95;
+                ctx.fillRect(0, H - infoH, mid, infoH);
+                ctx.fillRect(mid, H - infoH, mid, infoH);
+                ctx.globalAlpha = 1;
+
+                // Textos inferiores
+                ctx.fillStyle = C.white;
+                ctx.textAlign = 'center';
+                ctx.textBaseline = 'alphabetic';
+                
+                // Título esquerdo
+                ctx.font = Math.floor(infoH * 0.38) + "px " + fontPrimary;
+                ctx.fillText(state.texts.leftTitle, mid * 0.5, H - infoH * 0.45);
+                
+                // Subtítulo esquerdo (com quebra de linha)
+                ctx.font = Math.floor(infoH * 0.18) + "px " + fontMono;
+                wrapText(ctx, state.texts.leftSub, mid * 0.5, H - infoH * 0.18, mid * 0.9, infoH * 0.2);
+
+                // Título direito
+                ctx.font = Math.floor(infoH * 0.38) + "px " + fontPrimary;
+                ctx.fillText(state.texts.rightTitle, mid + mid * 0.5, H - infoH * 0.45);
+                
+                // Subtítulo direito (com quebra de linha)
+                ctx.font = Math.floor(infoH * 0.18) + "px " + fontMono;
+                wrapText(ctx, state.texts.rightSub, mid + mid * 0.5, H - infoH * 0.18, mid * 0.9, infoH * 0.2);
+
+                // Overlay em apenas um lado
+                if (withTerminated && state.overlaySide !== 'none') {
+                    const area = state.overlaySide === 'left' ? leftArea : rightArea;
+                    if (T) {
+                        // Centraliza dentro do lado
+                        const avail = Math.min(area.w * 0.9, area.h * 0.9);
+                        const Tw = avail;
+                        const Th = (Tw / T.img.width) * T.img.height;
+                        const ox = area.x + (area.w - Tw) / 2;
+                        const oy = area.y + (area.h - Th) / 2;
+                        ctx.save();
+                        ctx.beginPath();
+                        ctx.rect(area.x, area.y, area.w, area.h);
+                        ctx.clip();
+                        ctx.drawImage(T.img, ox, oy, Tw, Th);
+                        ctx.restore();
+                    } else {
+                        const bandH = Math.floor(H * 0.12);
+                        ctx.save();
+                        ctx.beginPath();
+                        ctx.rect(area.x, area.y, area.w, area.h);
+                        ctx.clip();
+                        ctx.translate(area.x + area.w / 2, area.y + area.h / 2);
+                        ctx.rotate(-12 * Math.PI / 180);
+                        ctx.fillStyle = C.red;
+                        ctx.fillRect(-area.w, -bandH / 2, area.w * 2, bandH);
+                        ctx.strokeStyle = 'rgba(0,0,0,.25)';
+                        ctx.lineWidth = 6;
+                        ctx.strokeRect(-area.w, -bandH / 2, area.w * 2, bandH);
+                        ctx.fillStyle = C.white;
+                        ctx.font = Math.floor(bandH * 0.6) + "px " + fontPrimary;
+                        ctx.textAlign = 'center';
+                        ctx.textBaseline = 'middle';
+                        ctx.fillText('TERMINATED', 0, 0);
+                        ctx.restore();
+                    }
+                }
+                
+                resolve();
+            });
+        }
+
+        function draw(withTerminated = false) {
+            if (rafId) {
+                cancelAnimationFrame(rafId);
+            }
+            
+            showLoading();
+            
+            drawOnOffscreenCanvas(withTerminated).then(() => {
+                // Usar requestAnimationFrame para uma transição suave
+                rafId = requestAnimationFrame(() => {
+                    const ctx = els.canvas.getContext('2d');
+                    els.canvas.width = offscreenCanvas.width;
+                    els.canvas.height = offscreenCanvas.height;
+                    ctx.drawImage(offscreenCanvas, 0, 0);
+                    hideLoading();
+                });
+            });
+        }
+
+        function coverDrawClipped(ctx, img, area, offset) {
+            const baseScale = Math.max(area.w / img.width, area.h / img.height);
+            const scale = baseScale * offset.zoom;
+            const dw = img.width * scale;
+            const dh = img.height * scale;
+            const dx = area.x + (area.w - dw) / 2 + offset.x;
+            const dy = area.y + (area.h - dh) / 2 + offset.y;
+            
+            ctx.save();
+            ctx.beginPath();
+            ctx.rect(area.x, area.y, area.w, area.h);
+            ctx.clip();
+            ctx.drawImage(img, dx, dy, dw, dh);
+            ctx.restore();
+        }
+
+        function wrapText(context, text, x, y, maxWidth, lineHeight) {
+            const words = text.split(' ');
+            let line = '';
+            let testLine = '';
+            let testWidth;
+
+            for(let n = 0; n < words.length; n++) {
+                testLine = line + words[n] + ' ';
+                testWidth = context.measureText(testLine).width;
+                
+                if (testWidth > maxWidth && n > 0) {
+                    context.fillText(line, x, y);
+                    line = words[n] + ' ';
+                    y += lineHeight;
+                } else {
+                    line = testLine;
+                }
+            }
+            context.fillText(line, x, y);
+        }
+
+        function readInputs() {
+            state.texts.topLeftLabel = els.topLeftLabel.value;
+            state.texts.topRightLabel = els.topRightLabel.value;
+            state.texts.threatLabel = els.threatLabel.value;
+            state.texts.threatValue = els.threatValue.value;
+            state.texts.leftTitle = els.leftTitle.value;
+            state.texts.leftSub = els.leftSub.value;
+            state.texts.rightTitle = els.rightTitle.value;
+            state.texts.rightSub = els.rightSub.value;
+        }
+
+        function download(withTerminated = false) {
+            readInputs();
+            showLoading();
+            
+            drawOnOffscreenCanvas(withTerminated).then(() => {
+                const a = document.createElement('a');
+                a.href = offscreenCanvas.toDataURL('image/png');
+                a.download = withTerminated ? `poster_terminated.png` : 'poster.png';
+                document.body.appendChild(a);
+                a.click();
+                a.remove();
+                hideLoading();
+            });
+        }
+
+        function setupEventListeners() {
+            // Listeners - uploads
+            els.leftFile.addEventListener('change', e => {
+                state.leftFile = e.target.files?.[0] || null;
+                draw(false);
+            });
+            
+            els.rightFile.addEventListener('change', e => {
+                state.rightFile = e.target.files?.[0] || null;
+                draw(false);
+            });
+            
+            els.overlayFile.addEventListener('change', e => {
+                state.overlayFile = e.target.files?.[0] || null;
+                draw(true);
+            });
+
+            // Listeners - cores
+            els.leftColor.addEventListener('change', e => {
+                state.leftColor = e.target.checked;
+                draw(false);
+            });
+            
+            els.rightColor.addEventListener('change', e => {
+                state.rightColor = e.target.checked;
+                draw(false);
+            });
+
+            // Listeners - textos
+            [els.topLeftLabel, els.topRightLabel, els.threatLabel, els.threatValue, 
+             els.leftTitle, els.leftSub, els.rightTitle, els.rightSub].forEach(inp => {
+                inp.addEventListener('input', () => {
+                    readInputs();
+                    draw(false);
+                });
+            });
+
+            // Zoom sliders
+            els.zoomLeft.addEventListener('input', e => {
+                state.left.zoom = parseInt(e.target.value, 10) / 100;
+                draw(false);
+            });
+            
+            els.zoomRight.addEventListener('input', e => {
+                state.right.zoom = parseInt(e.target.value, 10) / 100;
+                draw(false);
+            });
+
+            // Side selector
+            [...els.sideSeg.querySelectorAll('button')].forEach(btn => {
+                btn.addEventListener('click', () => {
+                    els.sideSeg.querySelectorAll('button').forEach(b => b.classList.remove('active'));
+                    btn.classList.add('active');
+                    state.overlaySide = btn.dataset.side;
+                    draw(state.overlaySide !== 'none');
+                });
+            });
+
+            els.refresh.addEventListener('click', () => {
+                readInputs();
+                draw(false);
+            });
+            
+            els.dlNormal.addEventListener('click', () => download(false));
+            els.dlTerminated.addEventListener('click', () => download(true));
+
+            // Drag para posicionar
+            enableDrag();
+            
+            // Navegação entre widgets
+            els.prevWidget.addEventListener('click', () => {
+                navigateWidgets(-1);
+            });
+            
+            els.nextWidget.addEventListener('click', () => {
+                navigateWidgets(1);
+            });
+            
+            // Clique nos indicadores
+            els.indicators.forEach((indicator, index) => {
+                indicator.addEventListener('click', () => {
+                    navigateToWidget(index);
+                });
+            });
+        }
+
+        function enableDrag() {
+            const canvas = els.canvas;
+            let dragging = false;
+            let side = 'left';
+            let last = { x: 0, y: 0 };
+            
+            function getSideFromEvent(evt) {
+                const rect = canvas.getBoundingClientRect();
+                const x = (evt.touches ? evt.touches[0].clientX : evt.clientX) - rect.left;
+                const y = (evt.touches ? evt.touches[0].clientY : evt.clientY) - rect.top;
+                const half = rect.width / 2;
+                return { side: x < half ? 'left' : 'right', x, y };
+            }
+            
+            function onDown(evt) {
+                dragging = true;
+                const g = getSideFromEvent(evt);
+                side = g.side;
+                last.x = g.x;
+                last.y = g.y;
+                evt.preventDefault();
+            }
+            
+            function onMove(evt) {
+                if (!dragging) return;
+                const rect = canvas.getBoundingClientRect();
+                const g = getSideFromEvent(evt);
+                const dx = g.x - last.x;
+                const dy = g.y - last.y;
+                last = g;
+                
+                const scaleX = state.res.w / rect.width;
+                const scaleY = state.res.h / rect.height;
+                const off = state[side];
+                
+                off.x += dx * scaleX;
+                off.y += dy * scaleY;
+                draw(false);
+            }
+            
+            function onUp() {
+                dragging = false;
+            }
+            
+            canvas.addEventListener('mousedown', onDown);
+            canvas.addEventListener('mousemove', onMove);
+            window.addEventListener('mouseup', onUp);
+            
+            canvas.addEventListener('touchstart', onDown, { passive: false });
+            canvas.addEventListener('touchmove', onMove, { passive: false });
+            window.addEventListener('touchend', onUp);
+        }
+
+        function setupSmoothScrolling() {
+            let isScrolling = false;
+            
+            els.controlsSection.addEventListener('scroll', () => {
+                if (!isScrolling) {
+                    isScrolling = true;
+                    
+                    // Atualizar indicadores
+                    const scrollPos = els.controlsSection.scrollLeft;
+                    const widgetWidth = els.controlsSection.querySelector('.widget').offsetWidth + 20;
+                    const activeIndex = Math.round(scrollPos / widgetWidth);
+                    
+                    updateWidgetIndicator(activeIndex);
+                    
+                    setTimeout(() => {
+                        isScrolling = false;
+                    }, 100);
+                }
+            });
+        }
+
+        function navigateWidgets(direction) {
+            const widgetCount = 3;
+            currentWidget = (currentWidget + direction + widgetCount) % widgetCount;
+            navigateToWidget(currentWidget);
+        }
+
+        function navigateToWidget(index) {
+            const widgetWidth = els.controlsSection.querySelector('.widget').offsetWidth + 20;
+            els.controlsSection.scrollTo({
+                left: index * widgetWidth,
+                behavior: 'smooth'
+            });
+            updateWidgetIndicator(index);
+            currentWidget = index;
+        }
+
+        function updateWidgetIndicator(index) {
+            els.indicators.forEach((indicator, i) => {
+                if (i === index) {
+                    indicator.classList.add('active');
+                } else {
+                    indicator.classList.remove('active');
+                }
+            });
+        }
+
+        // Inicializar
+        window.addEventListener('load', init);
+    </script>
+</body>
 </html>
